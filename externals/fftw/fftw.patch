@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ryan Volz <ryan.volz@gmail.com>
 Date: Thu, 6 Apr 2023 13:06:45 -0400
-Subject: [PATCH] cmake: Set SIMD flags on appropriate source files only.
+Subject: [PATCH] cmake: Set SIMD flags on appropriate source files and fix OpenMP target.
 
 Doing this matches the behavior of the configure script and makefiles.
 
@@ -12,9 +12,12 @@ would then require that any SIMD instructions enabled at build time
 would have to be present at run time. This change enables the intended
 behavior of using SIMD instructions only when they are detected at run
 time.
+
+Additionally, only build the OpenMP target if ENABLE_OPENMP is enabled
+and link OpenMP::OpenMP_C when available to avoid compiler flag parsing issues.
 ---
- CMakeLists.txt | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ CMakeLists.txt | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index b6e46667..aaf618ee 100644
@@ -55,6 +58,25 @@ index b6e46667..aaf618ee 100644
  endif ()
  if (HAVE_LIBM)
    target_link_libraries (${fftw3_lib} m)
+@@ -346,13 +356,18 @@ if (Threads_FOUND)
+   endif ()
+ endif ()
+ 
+-if (OPENMP_FOUND)
++if (ENABLE_OPENMP AND OPENMP_FOUND)
+   add_library (${fftw3_lib}_omp ${fftw_omp_SOURCE})
+   target_include_directories (${fftw3_lib}_omp INTERFACE $<INSTALL_INTERFACE:include>)
+   target_link_libraries (${fftw3_lib}_omp ${fftw3_lib})
+   target_link_libraries (${fftw3_lib}_omp ${CMAKE_THREAD_LIBS_INIT})
++  if (TARGET OpenMP::OpenMP_C)
++    target_link_libraries (${fftw3_lib}_omp OpenMP::OpenMP_C)
++  else ()
++    target_compile_options (${fftw3_lib}_omp PRIVATE ${OpenMP_C_FLAGS})
++    target_link_libraries (${fftw3_lib}_omp ${OpenMP_C_LIBRARIES})
++  endif ()
+   list (APPEND subtargets ${fftw3_lib}_omp)
+-  target_compile_options (${fftw3_lib}_omp PRIVATE ${OpenMP_C_FLAGS})
+ endif ()
+ 
+ foreach(subtarget ${subtargets})
 -- 
-2.39.2
-
