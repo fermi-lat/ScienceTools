@@ -19,7 +19,6 @@ class Fermitools < Formula
   depends_on "swig" => :build
 
   depends_on "pytest" => :test
-  depends_on "fermi-lat/fermitools/fermitools-test-scripts-data"  => :test
 
   depends_on "cfitsio"
   depends_on "cppunit"
