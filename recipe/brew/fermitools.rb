@@ -18,8 +18,8 @@ class Fermitools < Formula
   depends_on "pkgconf" => :build
   depends_on "swig" => :build
 
-  depends_on "pytest" => :test
-
+  depends_on "pytest"  => :test 
+  depends_on "pytest" 
   depends_on "cfitsio"
   depends_on "cppunit"
   depends_on "fermi-lat/fermitools/fermitools-data"
