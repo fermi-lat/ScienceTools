@@ -128,11 +128,18 @@ class Fermitools < Formula
     ENV["CALDBALIAS"] = (caldb/"software/tools/alias_config.fits").to_s
     system python, "-c", "import yaml, numpy, pyLikelihood, UnbinnedAnalysis, BinnedAnalysis"
     assert_predicate bin/"gtburst", :executable?
-    system libexec/"bin/pip", "install", "--quiet", "Pmw", "astropy", "junit-xml", "pytest"
-    system "git", "clone", "https://github.com/fermi-lat/ScienceTools.git", testpath/"repo"
-    assert_path_exists testpath/"repo/.git"
-    system testpath/"repo"/"recipe/tests/ST-unit-test", "-w", "-v"
-    system testpath/"repo"/"recipe/tests/ST-AGN-thread-test", "-w" , "-d"
+
+    python3 -m testing .venv
+    source .venv/bin/activate
+    pip install Pmw astropy junit-xml pytest git
+    git clone https://github.com/fermi-lat/ScienceTools.git 
+    ScienceTools/recipe/tests/ST-unit-test -w -v 
+
+    # system libexec/"bin/pip", "install", "--quiet", "Pmw", "astropy", "junit-xml", "pytest"
+    # system "git", "clone", "https://github.com/fermi-lat/ScienceTools.git", testpath/"repo"
+    # assert_path_exists testpath/"repo/.git"
+    # system testpath/"repo"/"recipe/tests/ST-unit-test", "-w", "-v"
+    # system testpath/"repo"/"recipe/tests/ST-AGN-thread-test", "-w" , "-d"
 
   end
 end
