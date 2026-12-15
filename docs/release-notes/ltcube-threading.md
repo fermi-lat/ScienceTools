@@ -30,8 +30,9 @@ healpix, fermitools-fhelp). Previous release: Fermitools 2.5.3.
 
 - The livetime cube is **bit-for-bit identical for every value of
   `nthreads`**.
-- On Linux (x86-64) the cubes are identical to those made by Fermitools
-  2.5.3, in every configuration checked.
+- The cubes are identical to those made by Fermitools 2.5.3 on the same
+  computer, in every configuration checked, on Linux (x86-64) and macOS
+  (Apple silicon).
 - As before, cubes made on different platforms can differ in a few bins.
   This doesn't depend on `nthreads` (known issue map_tools-20 in
   `docs/architecture/known-issues.md`).
