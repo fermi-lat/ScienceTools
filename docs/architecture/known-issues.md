@@ -9,7 +9,8 @@ This file is a compiled index of them.
 *Compiled 2026-10-22 from the `doc-updates` branches (each package doc's
 `last_reviewed_commit` gives the code version it describes), plus a section
 for the umbrella repository. Updated 2026-11-24 for the `ltcube-threading`
-branches: Likelihood-27 fixed and removed, healpix-19 added.*
+branches: Likelihood-27 fixed and removed, healpix-19 added; map_tools-20
+added 2026-12-15.*
 
 ## How to read this
 
@@ -40,7 +41,7 @@ doc in the same change.
 
 ## Summary
 
-**655 issues: 22 High, 208 Medium, 425 Low.**
+**656 issues: 22 High, 208 Medium, 426 Low.**
 
 ### High-severity issues
 
@@ -97,7 +98,7 @@ doc in the same change.
 | [evtbin](#evtbin) | 0 | 5 | 11 |
 | [dataSubselector](#datasubselector) | 0 | 8 | 17 |
 | [orbitSim](#orbitsim) | 2 | 5 | 9 |
-| [map_tools](#map_tools) | 0 | 11 | 8 |
+| [map_tools](#map_tools) | 0 | 11 | 9 |
 | [burstFit](#burstfit) | 1 | 3 | 7 |
 | [sourceIdentify](#sourceidentify) | 0 | 10 | 10 |
 | [rspgen](#rspgen) | 1 | 6 | 12 |
@@ -706,6 +707,7 @@ Docs: `src/map_tools/doc/architecture/`
 | map_tools-17 | Low | `irfLoader` is linked PUBLIC though no compiled source uses irfs (inflating the dependency tier), and `st_app`/`st_stream` are linked PUBLIC on the library though only the executables use them. | `CMakeLists.txt` | code |
 | map_tools-18 | Low | `BasicExposure`, `SkyBinner` and `SkyExposure` are declared in the global namespace. | `map_tools/Exposure.h` | code |
 | map_tools-19 | Low | `src/mainpage.h` (2005) lists unbuilt tools and classes that moved to `healpix`; `doc/release.notes` ends in 2014. | `src/mainpage.h` | code |
+| map_tools-20 | Low | Livetime cubes are not bit-identical across platforms: an interval that lands on a bin boundary can go into the neighbouring cos θ or φ bin, depending on the math library and compiler. Seen with `gtltcube` on week 286: with glibc 2.31 (Ubuntu 20.04, x86-64), 8 bins of the two `phibins=10`, 1° cubes differ from glibc 2.39, and the unthreaded 2.5.3 release gives the same 8 bins; on Apple M4 Pro (arm64, clang), several hundred bins of the same cubes, and one bin by 0.24% in the `phibins=0`, 1° cubes (the release wasn't run there, so the cause is inferred). The thread count has no effect. The effect on likelihood results hasn't been checked but should be negligible. | `src/Exposure.cxx` `Filler`; `healpix` `CosineBinner::fill` | runtime |
 
 ### burstFit
 
