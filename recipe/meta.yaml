@@ -77,6 +77,8 @@ requirements:
   host:
     - python 3.12
     - python-abi3 3.12
+    # Contains libpython3, which conda-forge's python >=3.15 no longer brings. The run export adds it to run.
+    - libpython 3.12
     - libgomp  # [linux]
     - llvm-openmp # [osx]
     - cfitsio
@@ -87,7 +89,9 @@ requirements:
   run:
     - astropy >7.0.0
     - cfitsio
-    - python >=3.12
+    # From these releases on, python 3.12 and 3.13 depend on their own libpython. With an older one, conda
+    # would install the libpython of another Python version.
+    - python >=3.12.15,<3.13|>=3.13.16
     - fermitools-data=0.19
     - matplotlib
     - zlib # [linux]
