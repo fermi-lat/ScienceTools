@@ -245,9 +245,6 @@ install(
   CODE "file(WRITE ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pth ${PROJECT_NAME}\\n)")
 install(
   CODE "file(APPEND ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pth ../../../lib/\\n)")
-install(
-  CODE "file(APPEND ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pth ../../../lib/${PROJECT_NAME}\\n)"
-)
 install(FILES "${CMAKE_BINARY_DIR}/${PROJECT_NAME}.pth"
         DESTINATION ${PYTHON_SITE_PKGDIR})
 
